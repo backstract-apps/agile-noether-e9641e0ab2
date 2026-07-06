@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: agile-noether-e9641e0ab2-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-cb500b-coll-17de2f68b26d42699b4bc6cd046a0cc5/ # e.g. /infallible-naveen-... agile-noether-e9641e0ab2/
+  scaleTargetRef:
+    name: agile-noether-e9641e0ab2-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: agile-noether-e9641e0ab2-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
